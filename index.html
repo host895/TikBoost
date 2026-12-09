@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زيادة متابعين تيك توك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#000; --panel:#121212; --line:#262626; --text:#fff; --muted:#9a9a9a;
+  --pink:#fe2c55; --cyan:#25f4ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  min-height:100vh;padding-bottom:80px;
+}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+
+/* ---------- الهيدر ---------- */
+header{text-align:center;padding:18px 0 8px}
+.logo{
+  font-size:34px;font-weight:900;letter-spacing:-1px;
+  text-shadow:-2px -2px 0 var(--cyan),2px 2px 0 var(--pink);
+}
+header p{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* ---------- مساحات الإعلانات ---------- */
+.ad{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:1.5px dashed #3a3a3a;border-radius:12px;color:#5c5c5c;
+  font-size:13px;margin:14px auto;width:100%;overflow:hidden;
+}
+.ad iframe{border:0;display:block;margin:0 auto;max-width:100%}
+.ad.banner{min-height:90px;max-width:728px}
+.ad.square{min-height:250px;max-width:300px}
+.ad.native{min-height:140px;flex-direction:column;padding:8px}
+.ad.smart{min-height:64px;border-color:#444;padding:8px 12px}
+.ads-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ads-row .ad{flex:1 1 260px}
+.ad.sticky{
+  position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;border-width:1.5px 0 0;
+  min-height:60px;background:#0a0a0a;z-index:50;max-width:none;
+}
+
+/* ---------- الخطوات ---------- */
+.steps{display:flex;align-items:center;justify-content:center;gap:0;margin:18px 0 6px}
+.dot{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;background:var(--panel);border:2px solid var(--line);color:var(--muted);
+  transition:.25s;
+}
+.dot.active{border-color:var(--pink);color:#fff;box-shadow:0 0 0 4px rgba(254,44,85,.18)}
+.dot.done{background:var(--cyan);border-color:var(--cyan);color:#000}
+.bar{width:56px;height:3px;background:var(--line);transition:.25s}
+.bar.done{background:var(--cyan)}
+.step-labels{display:flex;justify-content:center;gap:14px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.step-labels span{width:84px;text-align:center}
+
+/* ---------- البطاقة ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step{display:none}
+.step.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
+h2{font-size:21px;font-weight:900;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+
+label{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
+input{
+  width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:#0a0a0a;color:#fff;font:inherit;font-size:16px;outline:none;transition:.2s;
+}
+input:focus{border-color:var(--cyan)}
+input[dir=ltr]{text-align:left}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  padding:7px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;
+  color:#ddd;font:inherit;font-size:14px;cursor:pointer;transition:.2s;
+}
+.chip:hover,.chip.on{border-color:var(--pink);color:#fff;background:rgba(254,44,85,.12)}
+.err{color:var(--pink);font-size:13.5px;margin-top:8px;min-height:20px}
+
+.btn{
+  width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;cursor:pointer;
+  font:inherit;font-size:18px;font-weight:900;color:#fff;
+  background:var(--pink);box-shadow:4px 4px 0 var(--cyan);
+  transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--cyan)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* ---------- عداد الضغطات ---------- */
+.count-box{text-align:center;margin:8px 0 4px}
+.count-num{font-size:64px;font-weight:900;line-height:1;text-shadow:-2px -2px 0 var(--cyan),2px 2px 0 var(--pink)}
+.pips{display:flex;gap:8px;margin:14px 0 4px}
+.pip{flex:1;height:8px;border-radius:99px;background:var(--line);transition:.25s}
+.pip.on{background:linear-gradient(90deg,var(--cyan),var(--pink))}
+
+/* ---------- تم تنفيذ الطلب ---------- */
+.done-box{text-align:center;padding:6px 0 4px}
+.check{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
+  font-size:34px;font-weight:900;color:#000;background:var(--cyan);box-shadow:4px 4px 0 var(--pink);
+}
+.done-box .sub{margin-bottom:6px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo">TikBoost</div>
+    <p>زوّد متابعينك في 3 خطوات</p>
+  </header>
+
+  <!-- ========== بانر أعلى الصفحة (728×90) ========== -->
+  <div class="ad banner" id="ad-banner-top"></div>
+
+  <!-- مؤشر الخطوات -->
+  <div class="steps" aria-hidden="true">
+    <div class="dot active" id="dot1">1</div><div class="bar" id="bar1"></div>
+    <div class="dot" id="dot2">2</div><div class="bar" id="bar2"></div>
+    <div class="dot" id="dot3">3</div>
+  </div>
+  <div class="step-labels" aria-hidden="true"><span>البيانات</span><span>التفعيل</span><span>الطلب</span></div>
+
+  <div class="card">
+
+    <!-- ===== الخطوة 1: البيانات ===== -->
+    <section class="step show" id="step1">
+      <h2>ادخل بياناتك</h2>
+      <p class="sub">اختر عدد المتابعين وحط رابط الفيديو.</p>
+
+      <label for="followers">عدد المتابعين</label>
+      <input id="followers" type="number" inputmode="numeric" min="1" placeholder="مثال: 1000">
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-v="100">100</button>
+        <button type="button" class="chip" data-v="500">500</button>
+        <button type="button" class="chip" data-v="1000">1000</button>
+        <button type="button" class="chip" data-v="5000">5000</button>
+      </div>
+
+      <label for="videoUrl">رابط الفيديو</label>
+      <input id="videoUrl" type="url" dir="ltr" placeholder="https://www.tiktok.com/@user/video/...">
+
+      <div class="err" id="err1" role="alert"></div>
+      <button class="btn" id="to2">التالي</button>
+    </section>
+
+    <!-- ===== الخطوة 2: اضغط التالي 4 مرات ===== -->
+    <section class="step" id="step2">
+      <h2>فعّل الطلب</h2>
+      <p class="sub">اضغط على زر «التالي» 4 مرات لتفعيل طلبك.</p>
+
+      <div class="count-box"><div class="count-num" id="countNum">0/4</div></div>
+      <div class="pips" id="pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+
+      <!-- ========== سمارت لينك ========== -->
+      <div class="ad smart" id="ad-smartlink"></div>
+
+      <button class="btn" id="nextBtn">التالي</button>
+
+      <!-- ========== إعلانات 300×250 ========== -->
+      <div class="ads-row">
+        <div class="ad square" id="ad-square-1"></div>
+        <div class="ad square" id="ad-square-2"></div>
+      </div>
+    </section>
+
+    <!-- ===== الخطوة 3: الطلب + الإعلانات ===== -->
+    <section class="step" id="step3">
+      <div class="done-box">
+        <div class="check">✓</div>
+        <h2>تم تنفيذ الطلب</h2>
+        <p class="sub" id="orderSummary"></p>
+      </div>
+
+      <!-- ========== إعلان Native ========== -->
+      <div class="ad native" id="ad-native"></div>
+
+      <div class="ads-row">
+        <div class="ad square" id="ad-square-3"></div>
+        <div class="ad square" id="ad-square-4"></div>
+      </div>
+
+      <button class="btn" id="restart">طلب جديد</button>
+    </section>
+
+  </div>
+
+  <!-- ========== بانر أسفل الصفحة ========== -->
+  <div class="ad banner" id="ad-banner-bottom"></div>
+
+</div>
+
+<!-- ========== إعلان ثابت أسفل الشاشة (Sticky / Social Bar) ========== -->
+<div class="ad sticky" id="ad-sticky"></div>
+
+<script>
+"use strict";
+
+var SMART_LINK = "https://araplhn.org/4/7e093505ac4f216b5950d797a595b30c";
+var AD_TEXTS = [
+    "Want to earn money online easily? Click <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a> to start making profits today.",
+    "Discover the best deals and offers available right now. Find out more <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a>.",
+    "Boost your online presence with our premium network. Join us <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a>.",
+    "Unlock exclusive rewards by clicking <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a> and completing a quick task.",
+    "Get free traffic to your website instantly. Learn how by clicking <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a>.",
+    "Don't miss out on this amazing opportunity. Click <a href='" + SMART_LINK + "' target='_blank' rel='noopener' style='color:#25f4ee;text-decoration:underline;'>here</a> to claim your bonus."
+];
+
+var GHOST = ["https://bauval.org/14/5405685805ef1654c71ceda217bef848", "https://abscloud.org/1/01876be0a03b020428ee8dc56f00181f"];
+var NATIVE = "https://bauval.org/21/b7c04a4357034ffd034b99d790f5ab0a";
+var NATIVE_ID = "container-b7c04a4357034ffd034b99d790f5ab0a";
+var BANNERS = [
+    {k:"97327e0c336901c5ee9b175643b0ffb4",w:468,h:60},
+    {k:"62ffc139a1fcac07d43cf442871c0d93",w:300,h:250},
+    {k:"5a15670c4d12e8d18867f5d00cc9b0e0",w:160,h:300},
+    {k:"a30e53d4900dc8e1aef5fc44df282cd1",w:160,h:600},
+    {k:"64d5f0c7a671272b63256f5b66f8f14a",w:320,h:50},
+    {k:"eca9e275ff1f1458d0e4997016785b63",w:728,h:90}
+];
+
+const $ = id => document.getElementById(id);
+
+function createBannerIframe(b, index){
+  var f = document.createElement("iframe");
+  f.width = b.w;
+  f.height = b.h;
+  f.scrolling = "no";
+  f.srcdoc = "<body style='margin:0'><scr"+"ipt>atOptions={'key':'"+b.k+"','format':'iframe','height':"+b.h+",'width':"+b.w+",'params':{}};</scr"+"ipt><scr"+"ipt src='https://bauval.org/22/"+b.k+"'></scr"+"ipt></body>";
+
+  var wrap = document.createElement("div");
+  wrap.style.cssText = "display:flex;flex-direction:column;align-items:center;width:100%;";
+  wrap.appendChild(f);
+
+  var textDiv = document.createElement("div");
+  textDiv.style.cssText = "margin:8px 10px 4px;font-size:13px;color:#ccc;line-height:1.5;text-align:center;";
+  textDiv.innerHTML = AD_TEXTS[index % AD_TEXTS.length];
+  wrap.appendChild(textDiv);
+
+  return wrap;
+}
+
+var ghostLoaded = false;
+function addGhost(){
+  if(ghostLoaded) return;
+  ghostLoaded = true;
+  GHOST.forEach(function(u){
+    var s = document.createElement("script");
+    s.setAttribute("data-cfasync","false");
+    s.src = u;
+    document.body.appendChild(s);
+  });
+}
+
+var nativeLoaded = false;
+function addNative(boxId){
+  if(nativeLoaded) return;
+  nativeLoaded = true;
+  var c = document.createElement("div");
+  c.id = NATIVE_ID;
+  $(boxId).appendChild(c);
+  var s = document.createElement("script");
+  s.async = true;
+  s.setAttribute("data-cfasync","false");
+  s.src = NATIVE;
+  document.body.appendChild(s);
+}
+
+function initAds(){
+  $("ad-banner-top").appendChild(createBannerIframe(BANNERS[5], 5));
+  $("ad-smartlink").innerHTML = AD_TEXTS[0];
+  $("ad-square-1").appendChild(createBannerIframe(BANNERS[1], 1));
+  $("ad-square-2").appendChild(createBannerIframe(BANNERS[2], 2));
+  addNative("ad-native");
+  $("ad-square-3").appendChild(createBannerIframe(BANNERS[3], 3));
+  $("ad-square-4").appendChild(createBannerIframe(BANNERS[0], 0));
+  $("ad-banner-bottom").appendChild(createBannerIframe(BANNERS[5], 4));
+  $("ad-sticky").appendChild(createBannerIframe(BANNERS[4], 5));
+  addGhost();
+}
+
+initAds();
+
+const order = { followers: 0, videoUrl: '' };
+let clicks = 0;
+const NEEDED = 4;
+
+/* ---------- التنقل بين الخطوات ---------- */
+function goTo(n){
+  [1,2,3].forEach(i=>{
+    $('step'+i).classList.toggle('show', i===n);
+    const d=$('dot'+i);
+    d.classList.toggle('active', i===n);
+    d.classList.toggle('done', i<n);
+    if(i<3) $('bar'+i).classList.toggle('done', i<n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- الخطوة 1 ---------- */
+$('chips').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  $('followers').value = c.dataset.v;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===c));
+});
+$('followers').addEventListener('input', ()=>document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')));
+
+$('to2').addEventListener('click', ()=>{
+  const f = parseInt($('followers').value,10);
+  const url = $('videoUrl').value.trim();
+  if(!f || f < 1){ $('err1').textContent = 'اكتب عدد المتابعين.'; return; }
+  if(!/^https?:\/\/.+/i.test(url)){ $('err1').textContent = 'اكتب رابط الفيديو بشكل صحيح (يبدأ بـ https://).'; return; }
+  $('err1').textContent = '';
+  order.followers = f; order.videoUrl = url;
+  goTo(2);
+});
+
+/* ---------- الخطوة 2: 4 ضغطات ---------- */
+function onNextClick(n){
+  addGhost();
+  const win = window.open(SMART_LINK, '_blank', 'noopener,noreferrer');
+  if(win) win.blur();
+  window.focus();
+}
+
+$('nextBtn').addEventListener('click', ()=>{
+  clicks++;
+  onNextClick(clicks);
+  $('countNum').textContent = clicks + '/' + NEEDED;
+  document.querySelectorAll('.pip').forEach((p,i)=>p.classList.toggle('on', i<clicks));
+  if(clicks >= NEEDED){ setTimeout(()=>{ goTo(3); startOrder(); }, 350); }
+});
+
+/* ---------- الخطوة 3: الـ API ---------- */
+async function sendOrder(data){
+  // ===== ضع هنا ربط الـ API =====
+  // data.followers  → عدد المتابعين
+  // data.videoUrl   → رابط الفيديو
+  //
+  // مثال:
+  // const res = await fetch('API_URL', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify(data)
+  // });
+  // return await res.json();
+  return null;
+}
+
+async function startOrder(){
+  $('orderSummary').textContent = order.followers.toLocaleString('ar-EG') + ' متابع — ' + order.videoUrl;
+  try{ await sendOrder(order); }catch(err){ console.error(err); }
+}
+
+/* ---------- طلب جديد ---------- */
+$('restart').addEventListener('click', ()=>{
+  clicks = 0;
+  $('countNum').textContent = '0/' + NEEDED;
+  document.querySelectorAll('.pip').forEach(p=>p.classList.remove('on'));
+  goTo(1);
+});
+</script>
+</body>
+</html>
